@@ -1,0 +1,9 @@
+# Build output
+/build/
+*.so
+*.o
+
+# Editor and tooling
+/.cache/
+/.clangd
+compile_commands.json

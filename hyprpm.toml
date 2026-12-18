@@ -1,0 +1,10 @@
+[repository]
+name = "Hyprfocal"
+authors = ["atvaster"]
+commit_pins = []
+
+[hyprfocal]
+description = "Focus indicator and focus-change effects"
+authors = ["atvaster"]
+output = "hyprfocal.so"
+build = ["make all"]
