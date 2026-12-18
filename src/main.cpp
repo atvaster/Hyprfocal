@@ -70,7 +70,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
             notify(std::string("could not register hl.plugin.hyprfocal.") + name, {1.0, 0.6, 0.0, 1.0});
     }
 
-    return {"hyprfocal", "Focus indicator and focus-change effects", "atvaster", "0.4.0"};
+    return {"hyprfocal", "Focus indicator and focus-change effects", "atvaster", "1.0.0"};
 }
 
 APICALL EXPORT void PLUGIN_EXIT() {
