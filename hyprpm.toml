@@ -2,7 +2,7 @@
 name = "Hyprfocal"
 authors = ["atvaster"]
 commit_pins = [
-    ["11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947", "30a9a03b89a9b0126c0bc02d184e8b0fa0d409fd"], # Hyprland v0.57.2
+    ["11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947", "f054dc48a32eadd914ccb20df67bb36977008de1"], # Hyprland v0.57.2
 ]
 
 [hyprfocal]
