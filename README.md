@@ -2,12 +2,10 @@
 
 A Hyprland plugin that shows which window has focus without heavy borders, dimming or opacity rules.
 
-- **Indicator**: a small bar or dot pinned to the focused window. It can fade or slide away after a few seconds and come back when you move the mouse.
-- **Focus effects**: a short cue when focus changes, such as a soft border pulse, a flash, a shrink or a slide. You can pick a different one for keyboard, mouse and group focus.
+- **Indicator**: a small bar or dot pinned to the focused window.
+- **Focus effects**: a short cue when focus changes, such as a soft border pulse, a flash, a shrink or a slide.
 
-Nothing is drawn until you configure a feature, and either works without the other.
-
-![Hyprfocal demo: border, flash and shrink focus effects, mouse focus, and the indicator](assets/demo.gif)
+![Hyprfocal demo](assets/demo.gif)
 
 ## Install with hyprpm
 
