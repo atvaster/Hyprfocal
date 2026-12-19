@@ -7,3 +7,7 @@
 /.cache/
 /.clangd
 compile_commands.json
+
+# Nix
+result
+result-*

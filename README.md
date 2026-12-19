@@ -25,6 +25,27 @@ hl.exec_cmd("hyprpm reload -n")
 
 After a Hyprland update, run `hyprpm update` again to rebuild. hyprpm still compiles the plugin on your machine, so it needs the build tools listed below.
 
+## Install on NixOS
+
+hyprpm doesn't work on NixOS, so install the plugin through the flake with Home Manager:
+
+```nix
+# flake.nix
+inputs.hyprfocal = {
+    url = "github:atvaster/Hyprfocal";
+    inputs.hyprland.follows = "hyprland";
+};
+```
+
+```nix
+# home.nix
+wayland.windowManager.hyprland.plugins = [
+    inputs.hyprfocal.packages.${pkgs.stdenv.hostPlatform.system}.hyprfocal
+];
+```
+
+`follows` builds the plugin against your own Hyprland, which it has to match. Configure it with the same Lua calls as below.
+
 ## Build from source
 
 ### Requirements
