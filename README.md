@@ -7,6 +7,8 @@ A Hyprland plugin that shows which window has focus without heavy borders, dimmi
 
 Nothing is drawn until you configure a feature, and either works without the other.
 
+![Hyprfocal demo: border, flash and shrink focus effects, mouse focus, and the indicator](assets/demo.gif)
+
 ## Install with hyprpm
 
 hyprpm is Hyprland's plugin manager. It fetches, builds and loads plugins for you, and rebuilds them when Hyprland updates.
