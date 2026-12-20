@@ -6,12 +6,19 @@
 #include "LuaReader.hpp"
 #include "Options.hpp"
 #include "Plugin.hpp"
+#include "RealPointer.hpp"
 
 namespace {
     // Members are destroyed in reverse order, so listeners go first.
     struct SPlugin {
         CIndicator indicator;
         CFocusEffects effects{indicator};
+        // Reveal only on real pointer motion: the bus mouse-move event also
+        // fires for Hyprland's synthetic moves after focus changes.
+        CRealPointerInput pointers{[this](CRealPointerInput::eKind kind, const Vector2D&) {
+            if (kind == CRealPointerInput::eKind::MOTION || kind == CRealPointerInput::eKind::ABSOLUTE)
+                indicator.onMouseMove();
+        }};
         std::vector<CHyprSignalListener> listeners;
     };
 
@@ -62,7 +69,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
         g_plugin->indicator.onFocus(window);
         g_plugin->effects.onFocus(window, reason);
     }));
-    g_plugin->listeners.push_back(events.input.mouse.move.listen([](Vector2D, Event::SCallbackInfo&) { g_plugin->indicator.onMouseMove(); }));
+    g_plugin->listeners.push_back(events.input.mouse.move.listen([](Vector2D, Event::SCallbackInfo&) { g_plugin->pointers.rescan(); }));
     g_plugin->listeners.push_back(events.config.reloaded.listen([] { g_plugin->indicator.reattach(); }));
 
     for (const auto& [name, fn] : LUA_FUNCTIONS) {
