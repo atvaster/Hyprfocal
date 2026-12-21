@@ -16,7 +16,7 @@
 // There is no bus event for new pointer devices, so call rescan() from any
 // frequent pointer-related event; it is cheap when nothing changed.
 class CRealPointerInput {
-  public:
+public:
     enum class eKind {
         MOTION,
         ABSOLUTE,
@@ -30,12 +30,12 @@ class CRealPointerInput {
 
     void rescan();
 
-  private:
+private:
     struct SDevice {
-        WP<IPointer>                     device;
+        WP<IPointer> device;
         std::vector<CHyprSignalListener> listeners;
     };
 
-    FHandler             m_handler;
+    FHandler m_handler;
     std::vector<SDevice> m_devices;
 };

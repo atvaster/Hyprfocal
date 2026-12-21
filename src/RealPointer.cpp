@@ -25,9 +25,9 @@ void CRealPointerInput::rescan() {
         if (known)
             continue;
 
-        auto&      events = pointer->m_pointerEvents;
-        SDevice    dev{.device = pointer, .listeners = {}};
-        const auto emit   = [this](eKind kind, const Vector2D& delta) { m_handler(kind, delta); };
+        auto& events = pointer->m_pointerEvents;
+        SDevice dev{.device = pointer, .listeners = {}};
+        const auto emit = [this](eKind kind, const Vector2D& delta) { m_handler(kind, delta); };
 
         dev.listeners.push_back(events.motion.listen([emit](const IPointer::SMotionEvent& e) { emit(eKind::MOTION, e.delta); }));
         dev.listeners.push_back(events.motionAbsolute.listen([emit](const IPointer::SMotionAbsoluteEvent&) { emit(eKind::ABSOLUTE, {}); }));
