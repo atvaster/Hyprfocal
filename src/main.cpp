@@ -1,4 +1,6 @@
 #include <hyprland/src/desktop/state/FocusState.hpp>
+#include <hyprland/src/desktop/view/View.hpp>
+#include <hyprland/src/desktop/view/WLSurface.hpp>
 #include <hyprland/src/event/EventBus.hpp>
 
 #include "FocusEffects.hpp"
@@ -19,10 +21,25 @@ namespace {
             if (kind == CRealPointerInput::eKind::MOTION || kind == CRealPointerInput::eKind::ABSOLUTE)
                 indicator.onMouseMove();
         }};
+        bool layerFocus = false;
         std::vector<CHyprSignalListener> listeners;
     };
 
     UP<SPlugin> g_plugin;
+
+    bool isLayer(const SP<CWLSurfaceResource>& surface) {
+        const auto s = surface ? Desktop::View::CWLSurface::fromResource(surface) : nullptr;
+        return s && s->view() && s->view()->type() == Desktop::View::VIEW_TYPE_LAYER_SURFACE;
+    }
+
+    void onKeyboardFocus(SP<CWLSurfaceResource> surface) {
+        const bool layer = isLayer(surface);
+        const bool wasLayer = g_plugin->layerFocus;
+        g_plugin->layerFocus = layer;
+        g_plugin->indicator.onLayerFocus(layer);
+        if (wasLayer && !layer)
+            g_plugin->effects.onReturn(Desktop::focusState()->window());
+    }
 
     std::optional<std::string> setIndicator(lua_State* L) {
         SIndicatorConfig cfg;
@@ -70,6 +87,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
         g_plugin->effects.onFocus(window, reason);
     }));
     g_plugin->listeners.push_back(events.input.mouse.move.listen([](Vector2D, Event::SCallbackInfo&) { g_plugin->pointers.rescan(); }));
+    g_plugin->listeners.push_back(events.input.keyboard.focus.listen(onKeyboardFocus));
     g_plugin->listeners.push_back(events.config.reloaded.listen([] { g_plugin->indicator.reattach(); }));
 
     for (const auto& [name, fn] : LUA_FUNCTIONS) {

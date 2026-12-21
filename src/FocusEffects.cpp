@@ -63,10 +63,25 @@ void CFocusEffects::onFocus(PHLWINDOW window, Desktop::eFocusReason reason) {
     const bool sameMonitor = m_lastFocus && m_lastFocus->m_monitor == window->m_monitor;
     m_lastFocus = window;
 
-    if ((m_config.monitorChangeOnly && sameMonitor) || (!m_config.floating && window->isFloating()))
+    if (m_config.monitorChangeOnly && sameMonitor)
+        return;
+    play(window, effectFor(reason));
+}
+
+// Keyboard focus came back from a layer; skipped if another window took focus meanwhile.
+void CFocusEffects::onReturn(PHLWINDOW window) {
+    const PHLWINDOWREF ref{window};
+    later([this, ref] {
+        if (ref && ref == m_lastFocus && validMapped(ref.lock()))
+            play(ref.lock(), m_config.keyboard);
+    });
+}
+
+void CFocusEffects::play(PHLWINDOW window, eFocusEffect effect) {
+    if (!m_config.floating && window->isFloating())
         return;
 
-    switch (effectFor(reason)) {
+    switch (effect) {
     case eFocusEffect::NONE: break;
     case eFocusEffect::FLASH: flash(window); break;
     case eFocusEffect::SHRINK: {

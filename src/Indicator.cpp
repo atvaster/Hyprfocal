@@ -121,7 +121,7 @@ void CIndicator::onFocus(PHLWINDOW window) {
 }
 
 void CIndicator::onMouseMove() {
-    if (!m_config.hide.revealOnMouse || m_config.hide.delay <= 0)
+    if (!m_config.hide.revealOnMouse || m_config.hide.delay <= 0 || m_handedOffAt)
         return;
     const bool wasHiding = hideProgress() > 0.f;
     restartHideTimer();
@@ -129,7 +129,23 @@ void CIndicator::onMouseMove() {
         damage();
 }
 
+// A layer (launcher, picker) holding the keyboard hides the indicator like a lost focus.
+void CIndicator::onLayerFocus(bool focused) {
+    if (focused == m_handedOffAt.has_value())
+        return;
+    if (focused) {
+        m_handedOffAt = Timing::Clock::now();
+        m_timer.fireNextFrame();
+    } else {
+        m_handedOffAt.reset();
+        restartHideTimer();
+        damage();
+    }
+}
+
 float CIndicator::hideProgress() const {
+    if (m_handedOffAt)
+        return Timing::phase(Timing::msSince(*m_handedOffAt), 0, m_config.hide.duration);
     if (m_config.hide.delay <= 0)
         return 0.f;
     return Timing::phase(Timing::msSince(m_shownAt), m_config.hide.delay, m_config.hide.duration);

@@ -51,6 +51,7 @@ public:
 
     void setConfig(const SFocusEffectsConfig& config);
     void onFocus(PHLWINDOW window, Desktop::eFocusReason reason);
+    void onReturn(PHLWINDOW window);
 
 private:
     struct SActive {
@@ -59,6 +60,7 @@ private:
     };
 
     eFocusEffect effectFor(Desktop::eFocusReason reason) const;
+    void play(PHLWINDOW window, eFocusEffect effect);
     void flash(PHLWINDOW window);
     void animateGeometry(PHLWINDOW window, std::function<CBox(const CBox&)> target);
     void border(PHLWINDOW window);

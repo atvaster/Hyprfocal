@@ -63,6 +63,7 @@ public:
 
     void onFocus(PHLWINDOW window);
     void onMouseMove();
+    void onLayerFocus(bool focused);
     void reattach();
 
     float hideProgress() const;
@@ -78,6 +79,7 @@ private:
     SIndicatorConfig m_config;
     Desktop::Rule::CWindowRuleEffectContainer::storageType m_ruleEffect;
     Timing::Clock::time_point m_shownAt = Timing::Clock::now();
+    std::optional<Timing::Clock::time_point> m_handedOffAt;
     CDecorationSlot<CIndicatorDecoration> m_slot;
     CFrameTimer m_timer;
 };
